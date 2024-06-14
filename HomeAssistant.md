@@ -1,0 +1,1 @@
+https://github.com/brenner-tobias/addon-cloudflared/wiki/How-tos
