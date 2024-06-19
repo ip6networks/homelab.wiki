@@ -18,3 +18,5 @@ Google Assistant Source IPs (subject to change)
 192.178.0.0/15
 66.102.0.0/20
 74.125.0.0/16
+
+Step 5 Go to SSL > Origin server and generate SSL certificate, add the certificate to homeassistant (Nginx addon) 
