@@ -11,4 +11,19 @@ docker run -it ubuntu`
 ### Attach existing container
 `docker attach container ID`
 
+### Show running docker containers and show all containers
+`docker ps
+docker ps -a`
+
+
+### Show docker images
+`docker images`
+
+
+
+
+
+
+
+
 
