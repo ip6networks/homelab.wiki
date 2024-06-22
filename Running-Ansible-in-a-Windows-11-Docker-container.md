@@ -72,21 +72,6 @@ Running Ansible in a Windows 11 container can be achieved by using a Docker cont
       CMD ["bash"]
      ```
 
-3. **Create an Inventory File and Playbook:**
-   - Create an inventory file named `hosts.ini` in the same directory:
-     ```ini
-     [local]
-     localhost ansible_connection=local
-     ```
-   - Create a simple Ansible playbook named `playbook.yml`:
-     ```yaml
-     - name: Test Ansible Playbook
-       hosts: local
-       tasks:
-         - name: Ping localhost
-           ping:
-     ```
-
 #### Step 3: Build and Run the Docker Container
 
 1. **Build the Docker Image:**
