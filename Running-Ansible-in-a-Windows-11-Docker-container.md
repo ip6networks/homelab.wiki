@@ -30,23 +30,46 @@ Running Ansible in a Windows 11 container can be achieved by using a Docker cont
 2. **Create a Dockerfile:**
    - In your working directory, create a file named `Dockerfile` with the following content:
      ```Dockerfile
-     # Use the official Ubuntu image as a base
-     FROM ubuntu:latest
+     # Use the latest stable Ubuntu LTS as base image
+       FROM ubuntu:22.04
 
-     # Update the package list and install required packages
-     RUN apt-get update && \
-         apt-get install -y software-properties-common && \
-         apt-add-repository --yes --update ppa:ansible/ansible && \
-         apt-get install -y ansible sshpass
+     # Set environment variables to non-interactive to avoid prompts
+     ENV DEBIAN_FRONTEND=noninteractive
 
-     # Set up a directory for the Ansible playbooks
-     WORKDIR /ansible
+     # Install system packages and dependencies
+     RUN apt-get update && apt-get install -y --no-install-recommends \
+       python3 \
+       python3-pip \
+       ssh \
+       sudo \
+       curl \
+       gnupg2 \
+       ca-certificates \
+       && apt-get clean \
+       && rm -rf /var/lib/apt/lists/*
 
-     # Copy the Ansible inventory and playbooks into the container
-     COPY . /ansible
+     # Install Ansible
+      RUN pip3 install --no-cache-dir ansible
 
-     # Define the entry point for the container
-     ENTRYPOINT ["ansible-playbook"]
+     # Install pyvmomi for VMware vSphere API interaction
+      RUN pip3 install --no-cache-dir pyvmomi
+
+     # Security best practices: create a non-root user
+      RUN useradd -ms /bin/bash ansibleuser && \
+      echo 'ansibleuser ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+
+     # Set working directory
+      WORKDIR /ansible
+
+     # Switch to non-root user
+      USER ansibleuser
+
+     # Copy the entrypoint script (optional) to the working directory
+     # COPY entrypoint.sh /ansible/entrypoint.sh
+     # RUN chmod +x /ansible/entrypoint.sh
+
+     # Define the default command
+      CMD ["bash"]
      ```
 
 3. **Create an Inventory File and Playbook:**
