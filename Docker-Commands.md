@@ -1,40 +1,29 @@
-# Use the latest stable Ubuntu LTS as base image
-FROM ubuntu:22.04
+### Create simple interactive ubuntu docker from official image
+`docker pull ubuntu
+docker run -it ubuntu`
 
-# Set environment variables to non-interactive to avoid prompts
-ENV DEBIAN_FRONTEND=noninteractive
+### Build an image, -t is tagging the image with a name, . is pwd
+`docker build -t ansibleimage .`
 
-# Install system packages and dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 \
-    python3-pip \
-    ssh \
-    sudo \
-    curl \
-    gnupg2 \
-    ca-certificates \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+### Run Ubuntu Container in interactive mode
+`docker run -it ansibleimage`
 
-# Install Ansible
-RUN pip3 install --no-cache-dir ansible
+### Attach existing container
+`docker attach container ID`
 
-# Install pyvmomi for VMware vSphere API interaction
-RUN pip3 install --no-cache-dir pyvmomi
+### Show running docker containers and show all containers
+`docker ps
+docker ps -a`
 
-# Security best practices: create a non-root user
-RUN useradd -ms /bin/bash ansibleuser && \
-    echo 'ansibleuser ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
-# Set working directory
-WORKDIR /ansible
+### Show docker images
+`docker images`
 
-# Switch to non-root user
-USER ansibleuser
 
-# Copy the entrypoint script (optional) to the working directory
-# COPY entrypoint.sh /ansible/entrypoint.sh
-# RUN chmod +x /ansible/entrypoint.sh
 
-# Define the default command
-CMD ["bash"]
+
+
+
+
+
+
