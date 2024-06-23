@@ -88,11 +88,3 @@ Running Ansible in a Windows 11 container can be achieved by using a Docker cont
 
    - This command runs a new container from the ansible-ubuntu-esxi image with interactive terminal access and mounts the current host directory to /ansible inside the container.
 
-#### Step 4: Verify Ansible Installation
-
-1. **Check Ansible Version:**
-   - To verify that Ansible is installed correctly in the container, you can run:
-     ```powershell
-     docker run --rm ansible-container ansible --version
-     ```
-
