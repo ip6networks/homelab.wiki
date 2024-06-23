@@ -83,7 +83,7 @@ Running Ansible in a Windows 11 container can be achieved by using a Docker cont
 2. **Run the Docker Container:**
    - Once the image is built, run a container using the following command:
      ```powershell
-     docker run --rm -v ${PWD}:/ansible ansible-container playbook.yml -i hosts.ini
+     docker run -it --name my-ansible-container -v ${PWD}:/ansible ansible-ubuntu-esxi
      ```
 
    - This command mounts your current working directory (`${PWD}`) into the `/ansible` directory in the container, so it can access your `hosts.ini` and `playbook.yml` files. The `--rm` flag ensures the container is removed after it finishes running.
